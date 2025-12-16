@@ -1,6 +1,19 @@
 spring:
   application:
     name: springboot
+  datasource:
+    url: "jdbc:sqlite:C:/Users/pirathees/springboot.db"
+    driver-class-name: org.sqlite.JDBC
 
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        id:
+          new_generator_mappings: false
 car:
   init : false

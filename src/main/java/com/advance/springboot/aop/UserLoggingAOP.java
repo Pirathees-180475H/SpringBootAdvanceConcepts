@@ -20,7 +20,8 @@ public class UserLoggingAOP {
     private static final Logger logger = LoggerFactory.getLogger(UserLoggingAOP.class);
 
     // Pointcut only for UserService
-    @Pointcut("execution(* com.advance.springboot.service.UserService.*(..))")
+   // @Pointcut("execution(* com.advance.springboot.service.UserService.*(..))")
+    //removed tem to avoid logs
     public void userServiceLayer() {}
 
     // Before advice

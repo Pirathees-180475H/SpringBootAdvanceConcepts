@@ -34,4 +34,14 @@ public class UserController {
     public User addUser(@RequestParam String firstName,@RequestParam String lastName) {
         return userService.addUser(firstName,lastName);
     }
+
+    @GetMapping (value = "/transactionCheck")
+    public void transactionCheck() {
+       userService.userTransactionalMethod();
+    }
+
+    @GetMapping (value = "/userTransactionalExternalMethod")
+    public void transactionExternalCheck() {
+        userService.userTransactionalExternalMethod();
+    }
 }
