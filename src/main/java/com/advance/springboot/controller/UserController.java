@@ -1,8 +1,10 @@
 package com.advance.springboot.controller;
 
 import com.advance.springboot.componets.User;
+import com.advance.springboot.dto.UserDTO;
 import com.advance.springboot.service.UserService;
 import com.advance.springboot.utils.FirstNamePropertyEditor;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -56,5 +59,12 @@ public class UserController {
         logger.info("Controller:asyncCheck :{}",Thread.currentThread().getName());
         userService.asyncCheckSyncMethod();
     }
+
+    @PostMapping (value = "/checkValidations")
+    public void checkValidation(@Valid @RequestBody UserDTO userDTO) {
+        logger.info("Controller:checkValidation");
+        userService.checkCustomValidations(userDTO);
+    }
+
 
 }

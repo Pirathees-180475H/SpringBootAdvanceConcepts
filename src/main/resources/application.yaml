@@ -16,4 +16,4 @@ spring:
         id:
           new_generator_mappings: false
 car:
-  init : false
+  init : true

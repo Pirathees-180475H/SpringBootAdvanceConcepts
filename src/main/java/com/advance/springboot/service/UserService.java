@@ -3,6 +3,8 @@ package com.advance.springboot.service;
 import com.advance.springboot.aop.UserLoggingAOP;
 import com.advance.springboot.componets.User;
 import java.lang.Thread;
+
+import com.advance.springboot.dto.UserDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -119,5 +121,9 @@ public class UserService {
         logger.info("UserService::asyncCheckAsyncMethodWithResult :{}",Thread.currentThread().getName());
         Thread.sleep(5000);
         return new AsyncResult<>("asyncCheckAsyncMethodWithResult");
+    }
+
+    public void checkCustomValidations(UserDTO userDTO) {
+
     }
 }
