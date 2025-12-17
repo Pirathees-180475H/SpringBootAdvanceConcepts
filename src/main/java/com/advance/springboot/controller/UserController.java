@@ -3,6 +3,8 @@ package com.advance.springboot.controller;
 import com.advance.springboot.componets.User;
 import com.advance.springboot.service.UserService;
 import com.advance.springboot.utils.FirstNamePropertyEditor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.DataBinder;
 import org.springframework.web.bind.WebDataBinder;
@@ -13,8 +15,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.concurrent.ExecutionException;
+
 @RestController
 public class UserController {
+
+    private static final Logger logger = LoggerFactory.getLogger(UserController.class);
+
 
     @Autowired
     private UserService userService;
@@ -44,4 +51,10 @@ public class UserController {
     public void transactionExternalCheck() {
         userService.userTransactionalExternalMethod();
     }
+    @GetMapping (value = "/asyncCheck")
+    public void asyncCheck() throws InterruptedException, ExecutionException {
+        logger.info("Controller:asyncCheck :{}",Thread.currentThread().getName());
+        userService.asyncCheckSyncMethod();
+    }
+
 }

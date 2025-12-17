@@ -2,14 +2,20 @@ package com.advance.springboot.service;
 
 import com.advance.springboot.aop.UserLoggingAOP;
 import com.advance.springboot.componets.User;
+import java.lang.Thread;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
 
 @Service
 public class UserService {
@@ -41,7 +47,7 @@ public class UserService {
         userTransactionalMethod4();//even 4,5 it's requied new , since it's internal call it will under same transaction
         userTransactionalMethod5();
 
-        getSelf().userTransactionalMethod4();// since it's private uses same-transaction
+        getSelf().userTransactionalMethod4();// since it's private uses same-transaction // no proxy works
         getSelf().userTransactionalMethod5();// self+public can use new transaction
     }
 
@@ -89,6 +95,29 @@ public class UserService {
         logger.info("UserService::userTransactionalMethod5 is transaction active :{} transactionName:{}", isTransactionActive, transactionName);
     }
 
+    public void asyncCheckSyncMethod() throws InterruptedException, ExecutionException {
+        logger.info("UserService::asyncCheckSyncMethod :{}",Thread.currentThread().getName());
+        this.asyncCheckAsyncMethod(); // it will use same main Thread since same class proxy not work
+        getSelf().asyncCheckAsyncMethod(); // it will use separate thread like transaction
+
+        //For return results
+        Future<String> stringFuture = getSelf().asyncCheckAsyncMethodWithResult();
+        stringFuture.get(); // it will wait until result came
+        logger.info("UserService::asyncCheckSyncMethod -result of asyncCheckAsyncMethod :{}",stringFuture.get());
+
+    }
+
+    @Async
+    public void asyncCheckAsyncMethod() {
+        logger.info("UserService::asyncCheckAsyncMethod :{}",Thread.currentThread().getName());
+
+    }
 
 
+    @Async
+    public Future<String> asyncCheckAsyncMethodWithResult() throws InterruptedException {
+        logger.info("UserService::asyncCheckAsyncMethodWithResult :{}",Thread.currentThread().getName());
+        Thread.sleep(5000);
+        return new AsyncResult<>("asyncCheckAsyncMethodWithResult");
+    }
 }
