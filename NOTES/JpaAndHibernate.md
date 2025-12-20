@@ -517,10 +517,15 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 **DDL Auto Options:**
 - `none` - No automatic schema generation
-- `validate` - Validate schema, don't make changes
-- `update` - Update schema (add missing tables/columns)
+- `validate` - Validate schema, don't make changes throws error if not valid
+- `update` - Update schema (add missing tables/columns) 
 - `create` - Create schema, drop existing data
 - `create-drop` - Create schema, drop on shutdown
+
+  JPA/Hibernate will NOT delete columns automatically when you remove a field from an entity
+  
+  Create and Create-Drop similer, on start up create schema
+  in application stop Create-Do nothing,Create:Drop -Drop schema
 
 ---
 
