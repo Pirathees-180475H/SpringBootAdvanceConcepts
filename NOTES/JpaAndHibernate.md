@@ -1687,3 +1687,22 @@ The **Second Level Cache (L2)** is a session-factory-scoped cache that:
 **Difference from L1 Cache (Persistence Context):**
 - L1: Per transaction/EntityManager (first-level cache)
 - L2: Across all transactions/EntityManagers (second-level cache)
+
+NOTE:
+Two Entities, Two Save Methods (NO @Transactional)
+```java
+public void saveBoth() {
+    personRepository.save(new Person()); // same EM Creates Persistence Context 1, commits, closes
+    orderRepository.save(new Order()); // same EM  Creates Persistence Context 2, commits, closes
+}
+```
+Behavior:
+ Same EntityManager instance ✔
+ Two separate transactions ✔
+ Two separate persistence contexts ✔
+No cross-entity managed state ✔
+
+So:
+Entities are not managed together
+No shared first-level cache effect
+No transactional consistency
