@@ -3,6 +3,7 @@ package com.advance.springboot.service;
 import com.advance.springboot.controller.UserController;
 import com.advance.springboot.entity.Patient;
 import com.advance.springboot.entity.Person;
+import com.advance.springboot.entity.Visit;
 import com.advance.springboot.repository.PersonRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -15,6 +16,8 @@ import org.springframework.orm.jpa.EntityManagerFactoryUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class PersonService {
@@ -69,4 +72,8 @@ public class PersonService {
         return savedPerson.getPatient();
     }
 
+    public List<Visit> storeVisits(Person person) {
+        Person savedPerson= personRepository.save(person);
+        return savedPerson.getVisits();
+    }
 }

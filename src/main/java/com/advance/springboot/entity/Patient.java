@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
-import jakarta.persistence.OneToOne;
 import lombok.Data;
 
 @Entity
@@ -22,10 +21,4 @@ public class Patient {
     private String mobileNumber;
     @Id
     private String idNumber;
-
-    //Since Bi Directional, we have to add mapped by
-    @OneToOne(mappedBy = "patient")
-    private Person person;
-
-
 }

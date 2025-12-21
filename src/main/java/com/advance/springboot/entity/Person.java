@@ -1,7 +1,5 @@
 package com.advance.springboot.entity;
 
-import com.fasterxml.jackson.annotation.JsonIdentityInfo;
-import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,8 +7,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import lombok.Data;
+
+import java.util.List;
 
 @Entity
 @Data
@@ -24,12 +25,17 @@ public class Person {
     Integer id;
 
     //Since CompositePK in Patient @JoinColumns
-    //Person it's parent in parent we adding joinColumn
+    //Person it's a parent of patient, in parent we are adding joinColumn with child's mapping details
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumns({
             @JoinColumn(name = "patient_mobile", referencedColumnName = "mobileNumber"),
             @JoinColumn(name = "patient_idNum", referencedColumnName = "idNumber")})
     private Patient patient;
+
+    @OneToMany(cascade = CascadeType.ALL,orphanRemoval = true)//In one to many we will give parent entity details for @JoinColum, so child can store parent PK as FK
+    //Default is lazy
+    @JoinColumn(name = "person_id",referencedColumnName = "id")
+    private List<Visit> visits;
 
     public Person(Integer id) {
         this.id = id;
