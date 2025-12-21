@@ -3,11 +3,11 @@ package com.advance.springboot.primaryKeys;
 import java.io.Serializable;
 import java.util.Objects;
 
-public class PersonCompositeKey implements Serializable {
+public class PatientCompositeKey implements Serializable {
     private String mobileNumber;
     private String idNumber;
 
-    public PersonCompositeKey() {
+    public PatientCompositeKey() {
     }
 
     //Equal We wrote the logic to return 2 objects are same
@@ -17,7 +17,7 @@ public class PersonCompositeKey implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        PersonCompositeKey pck = (PersonCompositeKey) o;
+        PatientCompositeKey pck = (PatientCompositeKey) o;
         return this.mobileNumber.equals(pck.mobileNumber) && this.idNumber.equals(pck.idNumber);
     }
 
