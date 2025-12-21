@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>XSS Demo</title>
+</head>
+<body>
+
+<h2>Add Comment</h2>
+<form method="post" action="/comments">
+    <input type="text" name="text" style="width:400px"/>
+    <button type="submit">Add</button>
+</form>
+
+<hr/>
+
+<h2>All Comments</h2>
+
+<ul>
+    <li th:each="c : ${comments}"
+        th:utext="${c.text}">
+        <!-- ❌ th:utext = unescaped HTML -->
+    </li>
+</ul>
+
+</body>
+</html>
