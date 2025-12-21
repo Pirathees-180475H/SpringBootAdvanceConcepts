@@ -76,4 +76,27 @@ public class PersonService {
         Person savedPerson= personRepository.save(person);
         return savedPerson.getVisits();
     }
+
+    @Transactional
+    public void deletePerson(Integer id) {
+        logger.info("Person Service :deletePerson");
+        Person person = personRepository.findById(id).get();
+        //Call for delete in repo
+        personRepository.deleteByIdCustom(id);
+        Person personAfterDelete = personRepository.findById(person.getId()).get();
+        // Since deleteByIdCustom also under same transaction, still entity in P-Context of this method
+        logger.info("Person Service :deletePerson : Person {}", System.identityHashCode(personAfterDelete));
+    }
+
+    public void deletePersonWithOutTransactional(Integer id) {
+        logger.info("Person Service :deletePersonWithOutTransactional");
+        Person person = personRepository.findById(id).get();
+        //Call for delete in repo
+        personRepository.deleteByIdCustomTransactional(id);
+        //since parent don't have transaction, so deleteByIdCustomTransactional(it's own Transaction) will commits once it's deleted
+        Person personAfterDelete = personRepository.findById(person.getId()).get();
+        //Still personAfterDelete is in P-Context, so it's resolve here
+        //So we have to add     @Modifying(flushAutomatically = true,clearAutomatically = true) to Clear from P-Context
+        logger.info("Person Service :deletePersonWithOutTransactional : Person {}", System.identityHashCode(personAfterDelete));
+    }
 }
