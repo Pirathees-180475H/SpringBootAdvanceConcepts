@@ -1,6 +1,7 @@
 package com.advance.springboot.service;
 
 import com.advance.springboot.controller.UserController;
+import com.advance.springboot.entity.Patient;
 import com.advance.springboot.entity.Person;
 import com.advance.springboot.repository.PersonRepository;
 import jakarta.persistence.EntityManager;
@@ -59,6 +60,13 @@ public class PersonService {
         // call will go to DB if get person called, and will throw error since parent transaction suspenneded and not user stored yet, so no data in DB
     }
 
+    public Person personSaveAndFetch(Person person) {
+        return personRepository.save(person);
+    }
 
+    public Patient  patientSaveAndFetch(Person person) {
+        Person savedPerson= personRepository.save(person);
+        return savedPerson.getPatient();
+    }
 
 }
