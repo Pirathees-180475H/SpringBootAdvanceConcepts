@@ -40,6 +40,11 @@ public class UserController {
         return firstName;
     }
 
+    @GetMapping("/")
+    public String indexPage(){
+        return "HOME";
+    }
+
     @PostMapping (value = "/add")
     public User addUser(@RequestParam String firstName,@RequestParam String lastName) {
         return userService.addUser(firstName,lastName);

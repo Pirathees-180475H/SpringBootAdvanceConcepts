@@ -15,5 +15,9 @@ spring:
         format_sql: true
         id:
           new_generator_mappings: false
+  session:
+    store-type : jdbc
+    jdbc:
+      initialize-schema: always #used to create session tables automatically
 car:
   init : true
