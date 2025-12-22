@@ -24,11 +24,7 @@ public class UserAuthService  implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<UserAuth> userAuth = userAuthRepository.findByUsername(username);
-        if(userAuth.isEmpty()){
-            return  null;
-        }else{
-            return userAuth.get();
-        }
+        return userAuth.orElse(null);
     }
 
     public void saveNewUser(UserAuth user){
