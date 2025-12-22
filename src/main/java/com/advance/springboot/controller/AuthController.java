@@ -32,6 +32,13 @@ public class AuthController {
         return "User registered successfully";
     }
 
+    @PostMapping("/secure/resources")
+    public String secureResources() {
+        logger.info("AuthController: secureResources");
+        return "Accessed Successfully";
+    }
+
+
     @PostMapping("/test-password")
     public String testPassword(@RequestBody TestPasswordRequest request) {
         logger.info("🧪 Testing password");

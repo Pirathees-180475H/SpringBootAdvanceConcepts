@@ -24,9 +24,10 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/register", "/auth/test-password").permitAll()
+                        .requestMatchers("/secure/**").hasRole("ADMIN") //Authorization
                         .anyRequest().authenticated()
                 )
-                .formLogin(Customizer.withDefaults());
+                .formLogin(Customizer.withDefaults()); // for form LOGIN (userName and pwd ->session login)
 
         return http.build();
     }
