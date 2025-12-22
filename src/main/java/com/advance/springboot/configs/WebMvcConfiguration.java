@@ -18,7 +18,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry){
         //we can register more than one Interceptor , it will act as chain
         registry.addInterceptor(customHttpInteceptor).addPathPatterns("/**").excludePathPatterns("/name")
-                .excludePathPatterns("/comments/**");
+                .excludePathPatterns("/comments/**").excludePathPatterns("/auth/**");
 
     }
 }
