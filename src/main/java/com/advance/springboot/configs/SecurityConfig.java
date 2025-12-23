@@ -27,7 +27,8 @@ public class SecurityConfig {
                         .requestMatchers("/secure/**").hasRole("ADMIN") //Authorization
                         .anyRequest().authenticated()
                 )
-                .formLogin(Customizer.withDefaults()); // for form LOGIN (userName and pwd ->session login)
+                .formLogin(Customizer.withDefaults()); // DEFAULT ONE-for form based LOGIN (userName and pwd ->session login)
+                //.httpBasic(Customizer.withDefaults()); // for basic Authentication (every request encoded username and pwd)
 
         return http.build();
     }
