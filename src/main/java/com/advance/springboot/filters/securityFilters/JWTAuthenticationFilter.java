@@ -5,6 +5,7 @@ import com.advance.springboot.utils.JWTUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -50,8 +51,19 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
 
         if (authenticationResult != null && authenticationResult.isAuthenticated()) {
             //We are Generating token API server itself, typically external servers will do
-            String jwtToken = jwtUtil.generateToken(loginRequest.getUsername(),15);
+            String jwtToken = jwtUtil.generateToken(authenticationResult.getName(),15);
             response.setHeader("Authorization", "Bearer " + jwtToken);
+
+            //We are sending another token called refreshToken with long live
+            //So frontend can send this request with this refresh token when current token expire
+            //So we will again validate that refresh token and generate new token for them
+            String refreshToken = jwtUtil.generateToken(authenticationResult.getName(),1*24*60);//One day
+            Cookie refreshCookie = new Cookie("refreshToken", refreshToken);
+            refreshCookie.setHttpOnly(true);//prevent JavaScript accessing it
+            refreshCookie.setSecure(true);
+            refreshCookie.setPath("/refresh-token");
+            refreshCookie.setMaxAge(1*24*60*60);
+            response.addCookie(refreshCookie);
         }
         //FilterChain end here since generate-token purpose is achived so no need to filterChain.doFilter(request, response);
     }
