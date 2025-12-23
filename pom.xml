@@ -48,6 +48,29 @@
             <artifactId>spring-session-jdbc</artifactId>
         </dependency>
 
+        <!-- JWT Dependencies-->
+            <!-- JWT Related APIs-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>0.12.6</version>
+            </dependency>
+
+            <!-- JWT Token Generation Related Logics-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>0.12.6</version>
+                <scope>runtime</scope>
+            </dependency>
+            <!-- Required for Request's JSON processing(Serialization)-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>0.12.6</version>
+            </dependency>
+
+        <!-- end of JWT dependencies-->
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
